@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR History - QR Code Generator</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .history-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .history-table th,
+        .history-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .history-table th {
+            background: #667eea;
+            color: white;
+        }
+        
+        .history-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        
+        .download-link {
+            color: #28a745;
+            text-decoration: none;
+        }
+        
+        .download-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container history-container">
+        <h1>📜 QR Code History</h1>
+        <p class="subtitle">All URLs you've converted to QR codes</p>
+        
+        <% if (history.length === 0) { %>
+            <p>No QR codes generated yet. <a href="/">Generate your first QR code!</a></p>
+        <% } else { %>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>URL</th>
+                        <th>QR Code</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% history.forEach(item => { %>
+                        <tr>
+                            <td><%= new Date(parseInt(item.timestamp)).toLocaleString() %></td>
+                            <td style="word-break: break-all;"><%= item.url %></td>
+                            <td>
+                                <a href="/download/<%= item.filename %>" class="download-link">
+                                    ⬇️ Download
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+        
+        <a href="/" class="back-btn">← Back to Generator</a>
+    </div>
+</body>
+</html>

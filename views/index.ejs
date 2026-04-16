@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📱 QR Code Generator</h1>
+        <p class="subtitle">Enter any URL and get a QR code instantly</p>
+        
+        <form action="/generate" method="POST" class="qr-form" id="qrForm">
+            <div class="input-group">
+                <input 
+                    type="url" 
+                    name="url" 
+                    id="urlInput"
+                    placeholder="https://example.com" 
+                    required
+                    <%= qrImage ? 'disabled' : 'autofocus' %>
+                >
+                <% if (!qrImage) { %>
+                    <button type="submit">Generate QR</button>
+                <% } %>
+            </div>
+        </form>
+        
+        <% if (error) { %>
+            <div class="error-message">
+                ⚠️ <%= error %>
+            </div>
+        <% } %>
+        
+        <% if (qrImage) { %>
+            <div class="result">
+                <div class="qr-container">
+                    <img src="<%= qrImage %>" alt="QR Code" class="qr-code">
+                </div>
+                
+                <div class="url-info">
+                    <strong>🔗 URL:</strong>
+                    <span class="url-text"><%= url %></span>
+                </div>
+                
+                <div class="button-group">
+                    <a href="/download/<%= filename %>" class="btn download-btn">
+                        ⬇️ Download QR Code
+                    </a>
+                    <button onclick="resetForm()" class="btn new-btn">
+                        🆕 Generate New QR
+                    </button>
+                    <a href="/history" class="btn history-btn">
+                        📜 View History
+                    </a>
+                </div>
+            </div>
+        <% } %>
+        
+        <footer>
+            <p>© 2024 QR Code Generator | URLs are saved in CSV history</p>
+        </footer>
+    </div>
+    
+    <script>
+        function resetForm() {
+            // Clear the form and reload the page to show fresh form
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>
